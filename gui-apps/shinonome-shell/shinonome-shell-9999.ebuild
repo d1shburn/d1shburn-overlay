@@ -11,7 +11,7 @@ HOMEPAGE="https://github.com/d1shburn/shinonome-shell"
 EGIT_REPO_URI="https://github.com/d1shburn/shinonome-shell.git"
 EGIT_BRANCH="main"
 
-LICENSE="all-rights-reserved Apache-2.0"
+LICENSE="MIT Apache-2.0"
 SLOT="0"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
@@ -58,5 +58,5 @@ src_install() {
 	exeinto /usr/share/${PN}
 	doexe shinonome-shell
 	dosym -r /usr/share/${PN}/shinonome-shell /usr/bin/shinonome-shell
-	dodoc README.md DESIGN.md licenses/Material-Symbols-Apache-2.0.txt
+	dodoc LICENSE README.md DESIGN.md licenses/Material-Symbols-Apache-2.0.txt
 }
