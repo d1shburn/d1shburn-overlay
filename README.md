@@ -51,7 +51,8 @@ Happ 4.7.2 is masked pending review of the vendor daemon's privileged IPC.
 Its vendor socket is accessible to other local users. The closed-source GUI
 also contains a systemd-oriented fallback for an unavailable daemon.
 
-On a system where you have explicitly opted into the masked package, start
+To opt in, add `=net-vpn/happ-4.7.2-r1::d1shburn-overlay` to
+`package.unmask`. Start
 the service as root once before launching the GUI as your desktop user.
 
 ```sh
