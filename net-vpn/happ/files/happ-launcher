@@ -1,0 +1,12 @@
+#!/bin/sh
+# Copyright 2026 d1shburn
+# Distributed under the terms of the GNU General Public License v2
+
+if ! rc-service happd status >/dev/null 2>&1 ||
+	[ ! -S /tmp/happd.sock ] ||
+	[ "$(stat -c %u /tmp/happd.sock)" != 0 ]; then
+	printf '%s\n' 'Start happd as administrator with rc-service happd start before opening Happ.' >&2
+	exit 1
+fi
+
+exec /opt/happ/bin/Happ "$@"
