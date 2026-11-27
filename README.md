@@ -45,12 +45,21 @@ in `package.accept_keywords` and `net-vpn/happ::d1shburn-overlay all-rights-rese
 in `package.license`.
 
 Happ 4.7.2 is masked pending review of the vendor daemon's privileged IPC.
-Its vendor socket is accessible to other local users. The closed-source GUI
-also contains a systemd-oriented fallback for an unavailable daemon.
+The root daemon's Unix socket accepts connections from local users. The
+daemon reads peer credentials, but authorization for privileged requests
+has not been verified.
 
-The OpenRC service is shipped with the package. Its runtime needs kernel TUN
-support. Keep the package masked until the vendor daemon's authorization
-can be verified.
+On OpenRC, check that the service is running and owns the listening socket.
+
+```sh
+rc-service happd status
+sudo ss -xlpn | grep -F /tmp/happd.sock
+```
+
+The GUI can invoke polkit for daemon setup or for a separate TUN helper.
+An active `happd` service alone does not rule out a helper prompt. Record
+the selected TUN mode and the action shown by the authentication agent
+when diagnosing a prompt. TUN requires kernel TUN support.
 
 ## License
 

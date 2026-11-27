@@ -1,3 +1,3 @@
-# The vendor's root daemon exposes a world-writable socket and the
-# desktop binary contains a privileged systemd fallback.
+# The vendor's root daemon exposes a world-writable Unix socket.
+# Authorization of privileged IPC requests is unverified.
 =net-vpn/happ-4.7.2*
