@@ -38,9 +38,6 @@ on OpenRC, the desktop login method controls how the login keyring is unlocked.
 Password-based PAM login can unlock it when the keyring and login passwords
 match. See the [GNOME Keyring documentation](https://wiki.gentoo.org/wiki/GNOME/Keyring).
 
-The native Hub 4.0.1 is masked pending sign-in persistence verification.
-Its Secret Service backend loads `libsecret` at runtime.
-
 ## Happ
 
 The Happ package targets OpenRC. Set `net-vpn/happ::d1shburn-overlay ~amd64`
@@ -51,19 +48,9 @@ Happ 4.7.2 is masked pending review of the vendor daemon's privileged IPC.
 Its vendor socket is accessible to other local users. The closed-source GUI
 also contains a systemd-oriented fallback for an unavailable daemon.
 
-To opt in, add `=net-vpn/happ-4.7.2-r1::d1shburn-overlay` to
-`package.unmask`. Start
-the service as root once before launching the GUI as your desktop user.
-
-```sh
-emerge --ask net-vpn/happ::d1shburn-overlay
-rc-service happd start
-rc-update add happd default
-```
-
-Boot-time activation with `rc-update` is optional. Restart `happd` after an
-upgrade. Before removing Happ, stop the service and remove any runlevel link
-you added. The VPN mode requires kernel TUN support.
+The OpenRC service is shipped with the package. Its runtime needs kernel TUN
+support. Keep the package masked until the vendor daemon's authorization
+can be verified.
 
 ## License
 

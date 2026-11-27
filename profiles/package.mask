@@ -1,6 +1,3 @@
-# Native Hub credential persistence needs verification with Secret Service.
->=dev-util/unityhub-4
-
 # The vendor's root daemon exposes a world-writable socket and the
 # desktop binary contains a privileged systemd fallback.
 =net-vpn/happ-4.7.2*
