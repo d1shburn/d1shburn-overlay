@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>d1shburn@users.noreply.github.com</email>
+		<name>d1shburn</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">d1shburn/shinonome-shell</remote-id>
+	</upstream>
+</pkgmetadata>
