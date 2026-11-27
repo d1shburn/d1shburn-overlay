@@ -56,10 +56,9 @@ rc-service happd status
 sudo ss -xlpn | grep -F /tmp/happd.sock
 ```
 
-The GUI can invoke polkit for daemon setup or for a separate TUN helper.
-An active `happd` service alone does not rule out a helper prompt. Record
-the selected TUN mode and the action shown by the authentication agent
-when diagnosing a prompt. TUN requires kernel TUN support.
+The package includes a polkit rule that denies the vendor's request to
+install its systemd unit. Other actions retain the host's polkit policy.
+TUN requires kernel TUN support.
 
 ## License
 

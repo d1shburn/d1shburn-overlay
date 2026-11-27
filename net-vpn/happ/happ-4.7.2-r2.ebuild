@@ -55,6 +55,8 @@ src_install() {
 
 	newbin "${FILESDIR}/happ-launcher" happ
 	newinitd "${FILESDIR}/happd.initd" happd
+	insinto /usr/share/polkit-1/rules.d
+	doins "${FILESDIR}/49-happ-openrc.rules"
 }
 
 pkg_postinst() {

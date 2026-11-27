@@ -1,0 +1,14 @@
+// Copyright 2026 d1shburn
+// Distributed under the terms of the GNU General Public License v2
+
+polkit.addRule(function(action) {
+    if (action.id !== "org.freedesktop.policykit.exec") {
+        return;
+    }
+
+    // Match the installer shipped in Happ 4.7.2. This rule only denies access.
+    var command = action.lookup("command_line");
+    if (command && /^\/bin\/sh -c cp '\/tmp\/happd\.service\.[A-Za-z0-9]+' '\/etc\/systemd\/system\/happd\.service' && chmod 644 '\/etc\/systemd\/system\/happd\.service'$/.test(command)) {
+        return polkit.Result.NO;
+    }
+});
