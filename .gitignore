@@ -1,0 +1,6 @@
+/distfiles/
+/metadata/md5-cache/
+/packages/
+*.deb
+*.tbz2
+*.gpkg.tar
