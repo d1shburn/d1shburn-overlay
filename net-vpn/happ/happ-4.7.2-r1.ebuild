@@ -23,6 +23,7 @@ RDEPEND="
 	media-libs/fontconfig
 	media-libs/freetype
 	media-libs/libglvnd
+	sys-apps/dbus
 	sys-apps/iproute2
 	sys-apps/openrc
 	sys-fs/e2fsprogs
@@ -41,6 +42,8 @@ src_unpack() {
 src_install() {
 	# The vendor omits the legacy wl_shell plugin's private Qt library.
 	rm opt/happ/lib/plugins/wayland-shell-integration/libwl-shell-plugin.so || die
+	# QtDBus uses the public libdbus ABI. Use Gentoo's D-Bus library.
+	rm opt/happ/lib/{libdbus-1.so.3,libsystemd.so.0} || die
 	dodir /opt
 	cp -a opt/happ "${ED}/opt/" || die
 

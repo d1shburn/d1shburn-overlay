@@ -24,7 +24,7 @@ RDEPEND="
 	app-crypt/libsecret
 	app-misc/ca-certificates
 	dev-libs/expat
-	dev-libs/glib[utils]
+	dev-libs/glib
 	dev-libs/nspr
 	dev-libs/nss
 	dev-libs/openssl:0/3
