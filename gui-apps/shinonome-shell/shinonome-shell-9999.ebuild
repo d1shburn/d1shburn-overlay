@@ -36,6 +36,7 @@ RDEPEND="
 	sys-libs/pam
 	|| ( sys-auth/elogind sys-apps/systemd )
 	x11-libs/libnotify
+	x11-themes/papirus-icon-theme
 	>=x11-misc/matugen-4.2.0
 	x11-themes/sound-theme-freedesktop
 "
