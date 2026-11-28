@@ -31,7 +31,8 @@ RDEPEND="
 	media-fonts/nerdfonts[jetbrainsmono]
 	media-libs/libpulse
 	media-sound/cava[pulseaudio]
-	media-video/pipewire[sound-server]
+	>=media-video/pipewire-1.4[sound-server]
+	>=media-video/wireplumber-0.5.2
 	sys-libs/pam
 	|| ( sys-auth/elogind sys-apps/systemd )
 	x11-libs/libnotify
