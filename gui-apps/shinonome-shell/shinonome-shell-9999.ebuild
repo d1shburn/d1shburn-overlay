@@ -11,7 +11,7 @@ HOMEPAGE="https://github.com/d1shburn/shinonome-shell"
 EGIT_REPO_URI="https://github.com/d1shburn/shinonome-shell.git"
 EGIT_BRANCH="main"
 
-LICENSE="MIT Apache-2.0"
+LICENSE="PolyForm-Noncommercial-1.0.0 Apache-2.0"
 SLOT="0"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
