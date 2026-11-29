@@ -13,6 +13,7 @@ EGIT_BRANCH="main"
 
 LICENSE="PolyForm-Noncommercial-1.0.0 Apache-2.0"
 SLOT="0"
+IUSE="vpn"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 
 RDEPEND="
@@ -39,6 +40,11 @@ RDEPEND="
 	x11-themes/papirus-icon-theme
 	>=x11-misc/matugen-4.2.0
 	x11-themes/sound-theme-freedesktop
+	vpn? (
+		net-firewall/nftables
+		>=net-vpn/sing-box-bin-1.14.6
+		sys-auth/polkit
+	)
 "
 
 src_prepare() {
@@ -59,6 +65,13 @@ src_install() {
 
 	exeinto /usr/share/${PN}
 	doexe shinonome-shell
+	if use vpn; then
+		exeinto /usr/libexec
+		newexe helpers/vpn.py shinonome-vpn
+		insinto /usr/share/polkit-1/actions
+		doins packaging/vpn/org.shinonome.vpn.policy
+		newinitd packaging/vpn/shinonome-vpn.initd shinonome-vpn
+	fi
 	dosym -r /usr/share/${PN}/shinonome-shell /usr/bin/shinonome-shell
 	dodoc LICENSE README.md DESIGN.md licenses/Material-Symbols-Apache-2.0.txt
 }
