@@ -42,6 +42,7 @@ RDEPEND="
 	x11-themes/sound-theme-freedesktop
 	vpn? (
 		net-firewall/nftables
+		>=net-proxy/xray-core-26.10.31
 		>=net-vpn/sing-box-bin-1.14.6
 		sys-auth/polkit
 	)

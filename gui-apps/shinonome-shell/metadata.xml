@@ -6,7 +6,7 @@
 		<name>d1shburn</name>
 	</maintainer>
 	<use>
-		<flag name="vpn">Install the sing-box TUN backend and system VPN integration</flag>
+		<flag name="vpn">Install system VPN support with sing-box and Xray REALITY</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">d1shburn/shinonome-shell</remote-id>
