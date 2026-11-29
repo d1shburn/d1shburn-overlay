@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Unreal Editor
+Comment=Create and edit Unreal Engine projects
+Exec=unreal-editor
+TryExec=unreal-editor
+Icon=unreal-editor
+Terminal=false
+Categories=Development;IDE;
